@@ -1,5 +1,5 @@
 import sys
-from PySide6.QtWidgets import QMainWindow, QApplication, QLabel, QWidget, QVBoxLayout, QHBoxLayout
+from PySide6.QtWidgets import QMainWindow, QApplication, QLabel, QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QStackedWidget
 from PySide6.QtCore import Qt
 
 class MainWindow(QMainWindow):
@@ -15,29 +15,71 @@ class MainWindow(QMainWindow):
         #left sidebar
         leftContainer = QWidget()
         leftContainer.setFixedWidth(200)
-        left_layout = QHBoxLayout(leftContainer)
+        left_layout = QVBoxLayout(leftContainer)
 
-        left_label = QLabel("SideBar")
+        btn_home = QPushButton("Home")
+        btn_text = QPushButton("Text Utilities")
+        btn_password = QPushButton("Password Generator")
+        btn_units = QPushButton("Unit Convertor")
+        btn_files = QPushButton("File Organizer")
+
+        left_layout.addWidget(btn_home)
+        left_layout.addWidget(btn_text)
+        left_layout.addWidget(btn_password)
+        left_layout.addWidget(btn_units)
+        left_layout.addWidget(btn_files)
+
+        left_layout.addStretch()
+
+
+        
+
+        left_label = QLabel("MythicGraph Foundation")
         left_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         left_layout.addWidget(left_label)
 
         #center
-        rightContainer = QWidget()
-        right_layout = QHBoxLayout(rightContainer)
+        self.pages = QStackedWidget()
 
-        right_label = QLabel("Center")
-        right_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        right_layout.addWidget(right_label)
+        page_name = ['Home Page', 'Text Utilities', 'Password Generator', 'Units Coversion', 'File Manager']
 
-        #positions
+        for name in page_name:
+            page = QWidget()
+            page_layout = QVBoxLayout(page)
+
+            label = QLabel(name)
+            page_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            page_layout.addWidget(label)
+
+            self.pages.addWidget(page)
+    
+
+        btn_home.clicked.connect(lambda: self.pages.setCurrentIndex(0))
+        btn_text.clicked.connect(lambda: self.pages.setCurrentIndex(1))
+        btn_password.clicked.connect(lambda: self.pages.setCurrentIndex(2))
+        btn_units.clicked.connect(lambda: self.pages.setCurrentIndex(3))
+        btn_files.clicked.connect(lambda: self.pages.setCurrentIndex(4))
+
+        #position
         layout.addWidget(leftContainer)
-        layout.addWidget(rightContainer)
+        layout.addWidget(self.pages, 1)
 
         self.setCentralWidget(container)
 
+        # rightContainer = QWidget()
+        # right_layout = QHBoxLayout(rightContainer)
+
+        # right_label = QLabel("Center")
+        # right_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        # right_layout.addWidget(right_label)
+
+        # #positions
+        # layout.addWidget(leftContainer)
+        # layout.addWidget(rightContainer)
+
+        # self.setCentralWidget(container)
+
         
-
-
 
 
 
