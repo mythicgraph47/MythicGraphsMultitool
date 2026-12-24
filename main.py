@@ -1,5 +1,5 @@
 import sys
-from PySide6.QtWidgets import QMainWindow, QApplication, QLabel, QWidget, QVBoxLayout
+from PySide6.QtWidgets import QMainWindow, QApplication, QLabel, QWidget, QVBoxLayout, QHBoxLayout
 from PySide6.QtCore import Qt
 
 class MainWindow(QMainWindow):
@@ -8,22 +8,74 @@ class MainWindow(QMainWindow):
         self.setWindowTitle("MythicGraph's Multi Tool")
         self.resize(1000, 680)
 
+        #main container
+        container = QWidget()
+        layout = QHBoxLayout(container)
 
+        #left sidebar
+        leftContainer = QWidget()
+        leftContainer.setFixedWidth(200)
+        left_layout = QHBoxLayout(leftContainer)
 
-        container = QWidget() #creates a widget container
-        layout = QVBoxLayout(container) #Q VerticalBox makes the container vertically stack
+        left_label = QLabel("SideBar")
+        left_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        left_layout.addWidget(left_label)
 
-        label1 = QLabel("Top")
-        label1.setAlignment(Qt.AlignmentFlag.AlignCenter) #center alignment instruction
+        #center
+        rightContainer = QWidget()
+        right_layout = QHBoxLayout(rightContainer)
+
+        right_label = QLabel("Center")
+        right_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        right_layout.addWidget(right_label)
+
+        #positions
+        layout.addWidget(leftContainer)
+        layout.addWidget(rightContainer)
+
+        self.setCentralWidget(container)
+
         
-        label2 = QLabel("Down")
-        label2.setAlignment(Qt.AlignmentFlag.AlignCenter)#center alignment instruction
 
-        layout.addWidget(label1) # adding the labels to the container
-        layout.addWidget(label2)
 
-        self.setCentralWidget(container) #setting the container into the center
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        # container = QWidget()
+        # layout = QVBoxLayout(container)
+
+        # sidebar_label1 = Qsidebar_Label("Left")
+        # sidebar_label1.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        # sidebar_label2 = Qsidebar_Label("Right")
+        # sidebar_label2.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        # layout.addWidget(sidebar_label1)
+        # layout.addWidget(sidebar_label2)
+
+        # self.setCentralWidget(container)
+        
 
 
 
