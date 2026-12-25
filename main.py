@@ -1,6 +1,9 @@
 import sys
+import os
 from PySide6.QtWidgets import QMainWindow, QApplication, QLabel, QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QStackedWidget
 from PySide6.QtCore import Qt
+
+from pages import (HomePage, TextUtilities, PasswordPage, UnitConvertionPage, FileOrganizer)
 
 
 class MainWindow(QMainWindow):
@@ -9,6 +12,10 @@ class MainWindow(QMainWindow):
         self.setWindowTitle("MythicGraph's Multi Tool")
         self.resize(1000, 680)
 
+        #stylesheet importing
+        style_path = os.path.join(os.path.dirname(__file__), "style.qss")
+        with open(style_path, "r") as f:
+            self.setStyleSheet(f.read())
         #main container
         container = QWidget()
         layout = QHBoxLayout(container)
