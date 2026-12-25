@@ -1,0 +1,32 @@
+QMainWidow {
+    background-color: #131631
+}
+
+QWidget {
+    background-color: #23153b
+    font-family: "Consolas", monospace;
+    font-size: 15px;
+}
+
+QLabel {
+    color: #bec9d3
+    background-color: #ff0000
+}
+
+QPushButton {
+    background-color: #4c00ff
+    color: #4c00ff
+    border: none;
+    text-align: left;
+    padding: 12px;
+    font-size: 14px;
+}
+
+QPushButton:hover {
+    background-color: #2d3945
+    border-radius: 4px;
+}
+
+QPushButton:pressed {
+    background-color: #0d1117
+}

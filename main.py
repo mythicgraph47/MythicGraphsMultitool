@@ -2,6 +2,7 @@ import sys
 from PySide6.QtWidgets import QMainWindow, QApplication, QLabel, QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QStackedWidget
 from PySide6.QtCore import Qt
 
+
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
