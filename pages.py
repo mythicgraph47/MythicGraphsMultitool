@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QTextEdit
+from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QTextEdit, QFileDialog
 
 from PySide6.QtCore import Qt
 
@@ -6,8 +6,9 @@ class HomePage(QWidget):
     def __init__(self):
         super().__init__()
         layout = QVBoxLayout(self)
-        label = QLabel("Welkome!")
-        label.setStyleSheet("font-size: 30px; font-weight: bold;")
+        label = QLabel("Welkome! This is MythicGraph's Multi Tool" \
+                       "           Still In Development          ")
+        label.setStyleSheet("font-size: 30px;")
         label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(label)
 
@@ -15,21 +16,55 @@ class TextToolsPage(QWidget):
     def __init__(self):
         super().__init__()
         layout = QVBoxLayout(self)
+
+        #heading
+        heading = QLabel("Text Utilities")
+        layout.addWidget(heading)
+
+        #editing area
+        self.input_text = QTextEdit()
+        self.input_text.setPlaceholderText("Paste or type text here...")
+        self.input_text.setMinimumHeight(150)
+        layout.addWidget(self.input_text)
+
+        #horizontal buttons
+        button_row = QHBoxLayout()
+
+        btn_upper = QPushButton("UpperCase")
+        btn_lower = QPushButton("LowerCase")
+        btn_save = QPushButton("Save Text")
+        btn_erase = QPushButton("Erase All")
+
+        btn_upper.clicked.connect(lambda: self.input_text.setText(self.input_text.toPlainText().upper()))
+        btn_lower.clicked.connect(lambda: self.input_text.setText(self.input_text.toPlainText().lower()))
+        btn_save.clicked.connect(self.save_text)
+        btn_erase.clicked.connect(self.input_text.clear)
+
+        button_row.addWidget(btn_upper)
+        button_row.addWidget(btn_lower)
+        button_row.addWidget(btn_save)
+        button_row.addWidget(btn_erase)
+        layout.addLayout(button_row)
+
+    def save_text(self):
+        file_path, _ = QFileDialog.getSaveFileName(
+            self,
+            "save text", "", "Text Files (*.txt);;All Files (*)",
+        )
+        if not file_path:
+            return
+        with open(file_path, "w", encoding="utf-8") as file:
+            file.write(self.input_text.toPlainText())
         
 
-    def update_stats(self):
-        text = self.input_text.toPlainText()
-        word_count = len(text.split())
-        char_count = len(text)
-        self.stats_label.setText(f"Words: {word_count} | Characters: {char_count}")
-
+        
 class PasswordPage(QWidget):
     def __init__(self):
-        super().__init__()
-        layout = QVBoxLayout(self)
-        label = QLabel("PAGE UNDER CONSTRUCTION")
-        label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        layout.addWidget(label)
+         super().__init__()
+         layout = QVBoxLayout(self)
+         label = QLabel("PAGE UNDER CONSTRUCTION")
+         label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+         layout.addWidget(label)
 
 class UnitConvertionPage(QWidget):
     def __init__(self):

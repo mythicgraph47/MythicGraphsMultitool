@@ -3,19 +3,20 @@ import os
 from PySide6.QtWidgets import QMainWindow, QApplication, QLabel, QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QStackedWidget
 from PySide6.QtCore import Qt
 
-from pages import (HomePage, TextUtilities, PasswordPage, UnitConvertionPage, FileOrganizer)
+from pages import (HomePage, TextToolsPage, PasswordPage, UnitConvertionPage, FileOrganizer)
 
 
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("MythicGraph's Multi Tool")
+        self.setWindowTitle("MythicGraph's Multi Tool \n")
         self.resize(1000, 680)
 
         #stylesheet importing
         style_path = os.path.join(os.path.dirname(__file__), "style.qss")
-        with open(style_path, "r") as f:
+        with open (style_path, "r") as f:
             self.setStyleSheet(f.read())
+
         #main container
         container = QWidget()
         layout = QHBoxLayout(container)
@@ -47,20 +48,23 @@ class MainWindow(QMainWindow):
         left_layout.addWidget(left_label)
 
         #center
+
+        # page_name = ['Home Page', 'Text Utilities', 'Password Generator', 'Units Coversion', 'File Manager']
+        # for name in page_name:
+        #     page = QWidget()
+        #     page_layout = QVBoxLayout(page)
+
+        #     label = QLabel(name)
+        #     page_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        #     page_layout.addWidget(label)
+
+        #     self.pages.addWidget(page)
         self.pages = QStackedWidget()
-
-        page_name = ['Home Page', 'Text Utilities', 'Password Generator', 'Units Coversion', 'File Manager']
-
-        for name in page_name:
-            page = QWidget()
-            page_layout = QVBoxLayout(page)
-
-            label = QLabel(name)
-            page_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
-            page_layout.addWidget(label)
-
-            self.pages.addWidget(page)
-    
+        self.pages.addWidget(HomePage())
+        self.pages.addWidget(TextToolsPage())
+        self.pages.addWidget(PasswordPage())
+        self.pages.addWidget(UnitConvertionPage())
+        self.pages.addWidget(FileOrganizer())
 
         btn_home.clicked.connect(lambda: self.pages.setCurrentIndex(0))
         btn_text.clicked.connect(lambda: self.pages.setCurrentIndex(1))

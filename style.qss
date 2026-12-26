@@ -1,21 +1,21 @@
-QMainWidow {
-    background-color: #131631
+QMainWindow {
+    background-color: #02030d;
 }
 
 QWidget {
-    background-color: #23153b
+    background-color: #000000;
     font-family: "Consolas", monospace;
     font-size: 15px;
 }
 
 QLabel {
-    color: #bec9d3
-    background-color: #ff0000
+    color: #ffffff;
+    background-color: #000000;
 }
 
 QPushButton {
-    background-color: #4c00ff
-    color: #4c00ff
+    background-color: #000000;
+    color: #ffffff;
     border: none;
     text-align: left;
     padding: 12px;
@@ -23,10 +23,10 @@ QPushButton {
 }
 
 QPushButton:hover {
-    background-color: #2d3945
+    background-color: #2d3945;
     border-radius: 4px;
 }
 
 QPushButton:pressed {
-    background-color: #0d1117
+    background-color: #202938;
 }
