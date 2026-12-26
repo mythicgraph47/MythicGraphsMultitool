@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QTextEdit, QFileDialog
+from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QTextEdit, QFileDialog, QApplication, QSlider, QCheckBox
 
 from PySide6.QtCore import Qt
 
@@ -6,7 +6,7 @@ class HomePage(QWidget):
     def __init__(self):
         super().__init__()
         layout = QVBoxLayout(self)
-        label = QLabel("Welkome! This is MythicGraph's Multi Tool" \
+        label = QLabel("Welkome! This is MythicGraph's Multi Tool"
                        "           Still In Development          ")
         label.setStyleSheet("font-size: 30px;")
         label.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -60,12 +60,56 @@ class TextToolsPage(QWidget):
         
 class PasswordPage(QWidget):
     def __init__(self):
-         super().__init__()
-         layout = QVBoxLayout(self)
-         label = QLabel("PAGE UNDER CONSTRUCTION")
-         label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-         layout.addWidget(label)
+        #  super().__init__()
+        #  layout = QVBoxLayout(self)
+        #  label = QLabel("PAGE UNDER CONSTRUCTION")
+        #  label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        #  layout.addWidget(label)
 
+        super().__init()
+        layout = QVBoxLayout()
+
+        #heading
+        heading = QLabel("Password Page")
+        layout.addWidget(heading)
+
+        #length row 
+        length_row = QHBoxLayout()
+        # length_label = QLabel("Length: ")
+        # length_row.addWidget(length_label)
+        length_row.addWidget(QLabel("Length: "))
+
+        self.length_slider = QSlider(Qt.Orientation.Horizontal)
+        self.length_slider.setMinimum(1)
+        self.length_slider.setMaximum(64)
+        self.length_slider.setValue(16)
+        self.length_value = QLabel("16")
+
+        self.length_slider.valueChanged.connect(self.update_length_label)
+        length_row.addWidget(self.length_slider)
+        length_row.addWidget(self.length_value)
+        layout.addLayout(length_row)
+
+
+        #characters
+        self.chk_upper = QCheckBox("Include Uppercase letters: ")
+        self.chk_lower = QCheckBox("Include Lowercase letters: ")
+        self.chk_digits = QCheckBox("Include Digits: ")
+        self.chk_specialchar = QCheckBox("Include Speacial Characters: ")
+
+        self.chk_upper(True)
+        self.chk_lower(True)
+
+        layout.addWidget(self.chk_upper)
+        layout.addWidget(self.chk_lower)
+        layout.addWidget(self.chk_digits)
+        layout.addWidget(self.chk_specialchar)
+
+        
+
+
+
+        
 class UnitConvertionPage(QWidget):
     def __init__(self):
         super().__init__()
