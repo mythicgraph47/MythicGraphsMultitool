@@ -1,32 +1,11 @@
-QMainWindow {
-    background-color: #02030d;
-}
-
 QWidget {
-    background-color: #000000;
-    font-family: "Consolas", monospace;
-    font-size: 15px;
+    background-color: #1600b8
 }
 
 QLabel {
-    color: #ffffff;
-    background-color: #000000;
+    background-color: #ff0909
 }
 
-QPushButton {
-    background-color: #000000;
-    color: #ffffff;
-    border: none;
-    text-align: left;
-    padding: 12px;
-    font-size: 14px;
-}
-
-QPushButton:hover {
-    background-color: #2d3945;
-    border-radius: 4px;
-}
-
-QPushButton:pressed {
-    background-color: #202938;
-}
+QLayout {
+    background-color: #121212
+}   
