@@ -9,3 +9,4 @@ QLabel {
 QLayout {
     background-color: #ffffff
 }   
+
