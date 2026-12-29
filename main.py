@@ -42,6 +42,7 @@ class MainWindow(QMainWindow):
         #left container
         self.left_container = QWidget()
         self.left_container.setGeometry(0, 0, 200, 700)
+        self.left_container.setFixedWidth(220)
         self.left_layout = QVBoxLayout(self.left_container)
 
         
@@ -49,7 +50,7 @@ class MainWindow(QMainWindow):
         self.label2.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignVCenter)
         
         self.left_layout.addWidget(self.label2)
-        self.left_layout.addStretch()
+        # self.left_layout.addStretch()  #centering the buttons
 
 
         #buttons
@@ -69,9 +70,13 @@ class MainWindow(QMainWindow):
         self.main_btn_layout.addWidget(self.button_terminal_runner)
         self.main_btn_layout.addWidget(self.button_discord_manager)
 
+        # for self.button in self.main_buttons:
+        #     self.main_buttons.setStyleSheet("font-family: Courier; font-size: 15px; padding: 12px")
 
-        for self.button in self.main_buttons:
-            self.main_buttons.setStyleSheet("font-family: Courier; font-size: 15px; padding: 12px")
+        for x in [self.button_file_manage, self.button_github_dashboard, self.button_computer_diagnostics, self.button_terminal_runner, self.button_discord_manager]:
+            x.setStyleSheet(
+                "font-family: Segoe UI; font-size: 12px; margin: 2px; padding: 8px; background-color: transparent; color: #ffffff"
+            )
 
             
 
@@ -86,8 +91,14 @@ class MainWindow(QMainWindow):
         self.credits_btn_layout.addWidget(self.button_journal)
         self.credits_btn_layout.addWidget(self.button_github_link)
 
-        for self.button in self.credits_buttons:
-            self.main_buttons.setStyleSheet("font-family: Courier; font-size: 15px; padding: 12px;")
+        for n in [self.button_journal, self.button_github_link]:
+            n.setStyleSheet(
+                "font-family: Segoe UI; font-size: 8px; margin: 2px; padding: 8px; background-color: transparent; color: #ffffff"
+            )
+
+
+        # for self.button in self.credits_buttons:
+        #     self.main_buttons.setStyleSheet("font-family: Courier; font-size: 15px; padding: 12px;")
 
         #buttons append
         self.main_layout.addWidget(self.left_container)

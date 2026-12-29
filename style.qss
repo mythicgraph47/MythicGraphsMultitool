@@ -1,11 +1,11 @@
 QWidget {
-    background-color: #1600b8
+    background-color: #1d1b29
 }
 
 QLabel {
-    background-color: #ff0909
+    background-color: #262736
 }
 
 QLayout {
-    background-color: #121212
+    background-color: #ffffff
 }   
