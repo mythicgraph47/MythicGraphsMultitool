@@ -1,5 +1,5 @@
 QWidget {
-    background-color: #1d1b29
+    background-color: #ffffff
 }
 
 QLabel {
@@ -7,6 +7,11 @@ QLabel {
 }
 
 QLayout {
-    background-color: #ffffff
+    background-color: #000000
 }   
 
+#button_open, #button_close {
+    background-color: #808080
+    color: #ffffff
+    border: #565656
+}     

@@ -16,6 +16,23 @@
 3. Label variables collision with each other
 4. Alignment of widgets
 
+
 # Build Session -2-
+
+### Features Added:
+
+1. Connected Buttons to their respective pages
+
+Journal\Project Evolution 1.png
+
+## Bugs Fixed:
+
+# Build Session -3-
+
+# Features Added: 
+
+1.
+2.
+3.
 
 

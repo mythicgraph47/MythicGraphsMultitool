@@ -118,7 +118,7 @@ class MainWindow(QMainWindow):
 
         #buttons working
         
-    #     self.main_buttons.clicked.connect(self.button_file_manage)
+    #     self.main_buttons.clicked.con6nect(self.button_file_manage)
     #     self.main_buttons.clicked.connect(self.button_github_dashboard)
     #     self.main_buttons.clicked.connect(self.button_computer_diagnostics)
     #     self.main_buttons.clicked.connect(self.button_terminal_runner)
